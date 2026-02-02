@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TestPanel | Task Operations Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">TestPanel Workspace</p>
+          <h1>Keep every delivery task visible and moving.</h1>
+          <p class="hero-subtitle">
+            A full-stack demo that pairs a clean task dashboard with a real SQLite
+            backend. Add work, track progress, and keep notes synced in real time.
+          </p>
+          <div class="hero-actions">
+            <a class="primary" href="#task-form">Create a task</a>
+            <a class="secondary" href="#task-board">View live board</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h2>Daily focus</h2>
+          <ul>
+            <li>Plan release milestones</li>
+            <li>Monitor delivery status</li>
+            <li>Share progress updates</li>
+          </ul>
+        </div>
+      </header>
+
+      <section class="highlights">
+        <div>
+          <h3>Live database sync</h3>
+          <p>Every update is persisted to SQLite through the Express API.</p>
+        </div>
+        <div>
+          <h3>Simple workflows</h3>
+          <p>Update task status, edit notes, and remove blockers in seconds.</p>
+        </div>
+        <div>
+          <h3>Production ready</h3>
+          <p>Built with clear endpoints, lightweight assets, and extensible styling.</p>
+        </div>
+      </section>
+
+      <main class="main">
+        <section class="card" id="task-form">
+          <h2>Create a new task</h2>
+          <form class="task-form">
+            <label>
+              Task title
+              <input name="title" type="text" placeholder="Ship onboarding email flow" required />
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="3" placeholder="Add context or next steps"></textarea>
+            </label>
+            <label>
+              Status
+              <select name="status">
+                <option value="todo">To do</option>
+                <option value="in-progress">In progress</option>
+                <option value="blocked">Blocked</option>
+                <option value="done">Done</option>
+              </select>
+            </label>
+            <button type="submit">Add task</button>
+          </form>
+        </section>
+
+        <section class="card" id="task-board">
+          <div class="board-header">
+            <div>
+              <h2>Task board</h2>
+              <p class="muted">Update status, edit notes, and keep your team aligned.</p>
+            </div>
+            <div class="status-pill" id="task-count">0 tasks</div>
+          </div>
+          <div class="task-list" id="task-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="task-template">
+      <article class="task">
+        <div class="task-header">
+          <div>
+            <h3 class="task-title"></h3>
+            <p class="task-description"></p>
+          </div>
+          <button class="icon-button" data-action="delete" aria-label="Delete task">×</button>
+        </div>
+        <div class="task-meta">
+          <label>
+            Status
+            <select data-field="status">
+              <option value="todo">To do</option>
+              <option value="in-progress">In progress</option>
+              <option value="blocked">Blocked</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <label>
+            Update note
+            <input data-field="description" type="text" />
+          </label>
+          <label>
+            Last updated
+            <span class="task-updated"></span>
+          </label>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
